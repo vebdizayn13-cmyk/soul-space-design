@@ -6,13 +6,14 @@ import { DirectionsAndCasesSection } from './components/DirectionsAndCasesSectio
 import { ServiceProcessSection } from './components/ServiceProcessSection';
 import { ConversionCalculatorSection } from './components/ConversionCalculatorSection';
 import { ReviewsAndFooterSection } from './components/ReviewsAndFooterSection';
-import { AuditModal, CaseModal } from './components/Modals';
+import { AuditModal, CaseModal, ServicesCatalogModal } from './components/Modals';
 import { PortfolioCase } from './data/studioData';
 
 export const App: React.FC = () => {
   const [auditOpen, setAuditOpen] = useState(false);
   const [auditNote, setAuditNote] = useState('');
   const [selectedCase, setSelectedCase] = useState<PortfolioCase | null>(null);
+  const [servicesOpen, setServicesOpen] = useState(false);
 
   const handleOpenAudit = (presetNote = '') => {
     setAuditNote(presetNote);
@@ -33,7 +34,7 @@ export const App: React.FC = () => {
         <AboutPillarsSection onOpenAudit={handleOpenAudit} />
         <DirectionsAndCasesSection
           onSelectCase={setSelectedCase}
-          onOpenAudit={handleOpenAudit}
+          onOpenServices={() => setServicesOpen(true)}
         />
         <ServiceProcessSection onOpenAudit={handleOpenAudit} />
         <ConversionCalculatorSection onOpenAudit={handleOpenAudit} />
@@ -50,6 +51,12 @@ export const App: React.FC = () => {
         caseItem={selectedCase}
         onClose={() => setSelectedCase(null)}
         onRequestSimilar={handleRequestSimilar}
+      />
+
+      <ServicesCatalogModal
+        isOpen={servicesOpen}
+        onClose={() => setServicesOpen(false)}
+        onOpenAudit={handleOpenAudit}
       />
     </div>
   );

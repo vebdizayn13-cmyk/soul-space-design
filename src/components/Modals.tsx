@@ -2,12 +2,18 @@ import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
+  Layers,
   MapPin,
   Send,
   ShieldCheck,
   X,
 } from 'lucide-react';
-import { EngineeringInsight, PortfolioCase, STUDIO_INFO } from '../data/studioData';
+import {
+  EngineeringInsight,
+  PortfolioCase,
+  SERVICE_CATEGORIES,
+  STUDIO_INFO,
+} from '../data/studioData';
 
 interface AuditModalProps {
   isOpen: boolean;
@@ -385,6 +391,86 @@ export const InsightModal: React.FC<InsightModalProps> = ({
             className="inline-flex min-h-11 cursor-pointer items-center gap-2 bg-[#C9B38C] px-5 text-xs font-semibold tracking-[0.14em] text-[#111E18] uppercase hover:bg-[#DAC7A4]"
           >
             <span>Проконсультуватись з дизайнером</span>
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+interface ServicesCatalogModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onOpenAudit: (presetNote?: string) => void;
+}
+
+export const ServicesCatalogModal: React.FC<ServicesCatalogModalProps> = ({
+  isOpen,
+  onClose,
+  onOpenAudit,
+}) => {
+  if (!isOpen) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1410]/85 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="services-modal-title"
+    >
+      <div className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto border border-[#C9B38C]/35 bg-[#16271F] p-6 shadow-2xl sm:p-8">
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Закрити каталог послуг"
+          className="absolute top-4 right-4 flex h-10 w-10 cursor-pointer items-center justify-center border border-white/15 text-[#ECEAE4] transition-colors hover:border-[#C9B38C] hover:text-[#C9B38C]"
+        >
+          <X className="h-4 w-4" />
+        </button>
+
+        <div className="inline-flex items-center gap-2 text-[10px] tracking-[0.22em] text-[#C9B38C] uppercase">
+          <Layers className="h-3.5 w-3.5" />
+          <span>Soul-Space-Design · Повний спектр</span>
+        </div>
+
+        <h2
+          id="services-modal-title"
+          className="font-display mt-2 pr-10 text-2xl font-light tracking-[0.06em] text-[#ECEAE4] uppercase"
+        >
+          Усі послуги студії (36 напрямів)
+        </h2>
+
+        <div className="mt-6 grid grid-cols-1 gap-6 border-t border-white/10 pt-6 sm:grid-cols-2">
+          {SERVICE_CATEGORIES.map((cat) => (
+            <div key={cat.group} className="border border-white/10 bg-[#111E18]/80 p-5">
+              <h3 className="font-display text-xs font-medium tracking-[0.14em] text-[#C9B38C] uppercase">
+                {cat.group}
+              </h3>
+              <ul className="mt-3 space-y-2 text-xs text-[#ECEAE4]/85">
+                {cat.items.map((item) => (
+                  <li key={item} className="leading-relaxed">
+                    · {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+          <span className="text-xs text-[#9EB0A5]">
+            Київ та онлайн по всьому світу · Проєкт і ремонт під ключ
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              onOpenAudit('Підбір формату співпраці з каталогу послуг');
+            }}
+            className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 bg-[#C9B38C] px-6 text-xs font-semibold tracking-[0.14em] text-[#111E18] uppercase transition-colors hover:bg-[#DAC7A4] sm:w-auto"
+          >
+            <span>Уточнити формат під мій об’єкт</span>
             <ArrowRight className="h-4 w-4" />
           </button>
         </div>

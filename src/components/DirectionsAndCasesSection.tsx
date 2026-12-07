@@ -1,23 +1,21 @@
 import React, { useState } from 'react';
-import { ArrowRight, ChevronDown, ChevronUp, Layers, Sparkles } from 'lucide-react';
+import { ArrowRight, Layers, Sparkles } from 'lucide-react';
 import {
   CORE_DIRECTIONS,
   PORTFOLIO_CASES,
   PortfolioCase,
-  SERVICE_CATEGORIES,
 } from '../data/studioData';
 
 interface DirectionsAndCasesSectionProps {
   onSelectCase: (caseItem: PortfolioCase) => void;
-  onOpenAudit: (presetNote?: string) => void;
+  onOpenServices: () => void;
 }
 
 export const DirectionsAndCasesSection: React.FC<DirectionsAndCasesSectionProps> = ({
   onSelectCase,
-  onOpenAudit,
+  onOpenServices,
 }) => {
   const [activeDirectionId, setActiveDirectionId] = useState<string>(CORE_DIRECTIONS[1].id);
-  const [showAllServices, setShowAllServices] = useState(false);
 
   const activeDirection =
     CORE_DIRECTIONS.find((d) => d.id === activeDirectionId) ?? CORE_DIRECTIONS[1];
@@ -56,7 +54,7 @@ export const DirectionsAndCasesSection: React.FC<DirectionsAndCasesSectionProps>
                   {activeDirection.subtitle}
                 </p>
 
-                <div className="mt-7 flex flex-wrap items-center gap-6">
+                <div className="mt-7 flex flex-wrap items-center gap-4 sm:gap-6">
                   <button
                     type="button"
                     onClick={() => {
@@ -65,7 +63,7 @@ export const DirectionsAndCasesSection: React.FC<DirectionsAndCasesSectionProps>
                       );
                       if (found) onSelectCase(found);
                     }}
-                    className="group inline-flex cursor-pointer items-center gap-2 border-b border-white/30 pb-1 text-[11px] tracking-[0.18em] text-[#ECEAE4] uppercase transition-colors hover:border-[#C9B38C] hover:text-[#C9B38C]"
+                    className="group inline-flex min-h-11 cursor-pointer items-center gap-2 border-b border-white/30 py-2 text-[11px] tracking-[0.18em] text-[#ECEAE4] uppercase transition-colors hover:border-[#C9B38C] hover:text-[#C9B38C]"
                   >
                     <span>Відкрити кейс</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
@@ -73,15 +71,11 @@ export const DirectionsAndCasesSection: React.FC<DirectionsAndCasesSectionProps>
 
                   <button
                     type="button"
-                    onClick={() => setShowAllServices((v) => !v)}
-                    className="inline-flex cursor-pointer items-center gap-1.5 border-b border-white/20 pb-1 text-[11px] tracking-[0.18em] text-[#9EB0A5] uppercase transition-colors hover:border-[#C9B38C] hover:text-[#ECEAE4]"
+                    onClick={onOpenServices}
+                    className="inline-flex min-h-11 cursor-pointer items-center gap-2 border border-white/25 bg-[#16271F]/70 px-4 py-2 text-[11px] tracking-[0.16em] text-[#ECEAE4] uppercase transition-colors hover:border-[#C9B38C] hover:text-[#C9B38C]"
                   >
+                    <Layers className="h-3.5 w-3.5 text-[#C9B38C]" />
                     <span>Усі послуги (36)</span>
-                    {showAllServices ? (
-                      <ChevronUp className="h-3.5 w-3.5" />
-                    ) : (
-                      <ChevronDown className="h-3.5 w-3.5" />
-                    )}
                   </button>
                 </div>
               </div>
@@ -128,43 +122,6 @@ export const DirectionsAndCasesSection: React.FC<DirectionsAndCasesSectionProps>
             </div>
           </div>
         </div>
-
-        {/* Expandable 36-service full catalog */}
-        {showAllServices && (
-          <div className="mt-6 border border-white/15 bg-[#111E18] p-6 sm:p-8">
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
-              <div className="flex items-center gap-3">
-                <Layers className="h-4 w-4 text-[#C9B38C]" />
-                <h3 className="font-display text-sm tracking-[0.14em] text-[#ECEAE4] uppercase">
-                  Повний спектр послуг Soul-Space-Design
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => onOpenAudit('Підбір формату співпраці з каталогу послуг')}
-                className="cursor-pointer border border-[#C9B38C]/60 px-4 py-2 text-[11px] tracking-[0.14em] text-[#C9B38C] uppercase transition-colors hover:bg-[#C9B38C] hover:text-[#111E18]"
-              >
-                Уточнити формат під мій об’єкт
-              </button>
-            </div>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {SERVICE_CATEGORIES.map((cat) => (
-                <div key={cat.group} className="border-l border-white/10 pl-4">
-                  <h4 className="font-display text-xs font-medium tracking-[0.12em] text-[#C9B38C] uppercase">
-                    {cat.group}
-                  </h4>
-                  <ul className="mt-3 space-y-2 text-xs text-[#ECEAE4]/80">
-                    {cat.items.map((item) => (
-                      <li key={item} className="leading-snug">
-                        · {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
 
         {/* Featured Portfolio Case Studies row */}
         <div className="mt-12">

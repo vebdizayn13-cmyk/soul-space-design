@@ -24,7 +24,7 @@ const STEP_ICONS = {
 export const ServiceProcessSection: React.FC<ServiceProcessSectionProps> = ({
   onOpenAudit,
 }) => {
-  const [activeIndex, setActiveIndex] = useState(1); // Starts on 02/04 matching reference visual rhythm
+  const [activeIndex, setActiveIndex] = useState(0);
   const current = PROCESS_STEPS[activeIndex];
   const CurrentIcon = STEP_ICONS[current.iconType];
 
