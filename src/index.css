@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #16271f;
+    --bg-deep: #111e18;
+    --bg-surface: #1e3329;
+    --bg-elevated: #243d31;
+    --text-primary: #eceae4;
+    --text-muted: #9eb0a5;
+    --accent-brass: #c9b38c;
+    --accent-brass-hover: #dac7a4;
+    --line-hair: rgba(236, 234, 228, 0.09);
+    --line-strong: rgba(236, 234, 228, 0.22);
+    --font-display: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Continuous architectural blueprint grid overlay matching editorial reference */
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(236, 234, 228, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(236, 234, 228, 0.03) 1px, transparent 1px);
+  background-size: 25% 100%, 100% 340px;
+}
+
+@media (max-width: 768px) {
+  .architectural-grid {
+    background-size: 50% 100%, 100% 280px;
+  }
+}
+
+/* Subtle diagonal architectural drafting accent lines */
+.drafting-lines {
+  background-image: linear-gradient(
+    128deg,
+    transparent 49.8%,
+    rgba(236, 234, 228, 0.038) 50%,
+    transparent 50.2%
+  );
+}
+
+/* Vertical editorial text label */
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: slowSpin 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin-slow {
+    animation: none;
+  }
+}
+
+/* Custom range slider styling for cost calculator */
+input[type='range'].studio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: rgba(236, 234, 228, 0.2);
+  outline: none;
+}
+
+input[type='range'].studio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #c9b38c;
+  border: 2px solid #16271f;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+input[type='range'].studio-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: #dac7a4;
+}
