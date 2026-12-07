@@ -75,8 +75,8 @@ export const AuditModal: React.FC<AuditModalProps> = ({
           <X className="h-4 w-4" />
         </button>
 
-        <div className="inline-flex items-center gap-2 text-[10px] tracking-[0.22em] text-[#C9B38C] uppercase">
-          <ShieldCheck className="h-3.5 w-3.5" />
+        <div className="inline-flex items-center gap-2 pr-12 text-[10px] tracking-[0.22em] text-[#C9B38C] uppercase">
+          <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
           <span>Soul-Space-Design · Технічний аудит</span>
         </div>
 
@@ -429,8 +429,8 @@ export const ServicesCatalogModal: React.FC<ServicesCatalogModalProps> = ({
           <X className="h-4 w-4" />
         </button>
 
-        <div className="inline-flex items-center gap-2 text-[10px] tracking-[0.22em] text-[#C9B38C] uppercase">
-          <Layers className="h-3.5 w-3.5" />
+        <div className="inline-flex items-center gap-2 pr-12 text-[10px] tracking-[0.22em] text-[#C9B38C] uppercase">
+          <Layers className="h-3.5 w-3.5 shrink-0" />
           <span>Soul-Space-Design · Повний спектр</span>
         </div>
 
